@@ -3,7 +3,7 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import settings
 
-db_url = settings.DATABASE_URL
+db_url = (settings.DATABASE_URL or "").strip() or "sqlite:///./rosteriq.db"
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql+psycopg2://", 1)
 
